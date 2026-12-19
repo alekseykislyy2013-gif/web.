@@ -1,0 +1,11 @@
+# Конфигурация деплоя для Railway (и частично Render).
+# ВАЖНО: для постоянного хранения данных задайте persistence-том на Railway.
+services:
+  - name: zheleznyj-piksel
+    buildCommand: npm install
+    startCommand: npm start
+    healthcheck:
+      path: /health
+    volumes:
+      - name: data
+        mountPath: /data

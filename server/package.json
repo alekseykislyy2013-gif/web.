@@ -1,0 +1,16 @@
+{
+  "name": "zheleznyj-piksel-server",
+  "version": "1.0.0",
+  "description": "Сервер маркетплейса «Железный пиксель» (общая база, один сервер)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "express": "^4.19.2"
+  }
+}

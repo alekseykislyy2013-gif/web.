@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Железный пиксель — маркетплейс компьютерной техники</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0d1117; --bg-soft:#161b22; --card:#161b22; --card-2:#1c2330;
+  --border:#2b3444; --text:#e6edf3; --muted:#9198a5; --accent:#6f8cff;
+  --accent-2:#8a5cff; --accent-text:#0d1117; --danger:#f85149;
+  --fav:#f85149; --good:#3fb950; --warn:#d29922;
+  --shadow:0 8px 30px rgba(0,0,0,.35);
+  --radius:14px;
+}
+html[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f5f7fa; --bg-soft:#ffffff; --card:#ffffff; --card-2:#eef1f6;
+  --border:#d6dce6; --text:#1a2230; --muted:#5c6675; --accent:#4559d6;
+  --accent-2:#7a4cd6; --accent-text:#ffffff; --danger:#d93025;
+  --fav:#e0253a; --good:#188038; --warn:#b06a00;
+  --shadow:0 8px 26px rgba(20,30,50,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font:15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background:var(--bg); color:var(--text);
+  -webkit-font-smoothing:antialiased; transition:background .25s,color .25s;
+}
+button{font-family:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit; font-size:15px}
+a{color:var(--accent)}
+svg{display:block}
+
+/* Header */
+header{
+  position:sticky; top:0; z-index:40;
+  background:var(--bg-soft); border-bottom:1px solid var(--border);
+}
+.header-in{
+  max-width:1180px; margin:0 auto; padding:0 18px; height:62px;
+  display:flex; align-items:center; gap:16px;
+}
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; font-size:19px}
+.logo-mark{
+  width:34px; height:34px; border-radius:9px; flex:0 0 auto;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px;
+}
+.logo small{display:block; font-weight:500; font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px}
+nav{display:flex; gap:4px; margin-left:8px; flex-wrap:wrap}
+.nav-btn{
+  background:transparent; border:none; color:var(--muted); font-size:14px; font-weight:600;
+  padding:8px 12px; border-radius:9px;
+}
+.nav-btn:hover{color:var(--text); background:var(--card-2)}
+.nav-btn.active{color:var(--accent); background:var(--card-2); box-shadow:inset 0 0 0 1px var(--border)}
+.header-right{margin-left:auto; display:flex; align-items:center; gap:8px}
+.theme-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--card);
+  color:var(--text); display:flex;align-items:center;justify-content:center
+}
+.badge{position:relative}
+.badge .dot{
+  position:absolute; top:-4px; right:-4px; background:var(--danger); color:#fff;
+  font-size:10px; min-width:16px; height:16px; border-radius:8px; padding:0 4px;
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+}
+.user-chip{display:flex;align-items:center;gap:9px;padding:5px 8px 5px 5px;border:1px solid var(--border);border-radius:999px;background:var(--card)}
+.avatar{
+  width:30px;height:30px;border-radius:50%;flex:0 0 auto;font-size:13px;font-weight:700;color:#fff;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent-2))
+}
+.user-chip .uname{font-size:13.5px;font-weight:600}
+.logout-btn{border:none;background:transparent;color:var(--muted);font-size:12px;margin-left:6px}
+.logout-btn:hover{color:var(--danger)}
+
+/* Layout */
+main{max-width:1180px;margin:0 auto;padding:22px 18px 70px}
+.view{display:none}
+.view.on{display:block}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.page-head h1{font-size:23px;margin:0}
+.page-head p{margin:3px 0 0;color:var(--muted)}
+
+/* Cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.ad-card{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column; transition:transform .12s,box-shadow .12s; position:relative;
+}
+.ad-card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+.ad-photo{position:relative; aspect-ratio:4/3; background:var(--card-2); overflow:hidden}
+.ad-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ad-photo .ph-count{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;padding:2px 8px;border-radius:99px}
+.ad-body{padding:12px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.ad-title{font-weight:600;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ad-price{font-weight:800;font-size:17px;color:var(--accent)}
+.ad-meta{font-size:12.5px;color:var(--muted);margin-top:auto}
+.fav-btn{
+  position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;border:none;
+  background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .12s,background .15s;
+}
+.fav-btn:hover{background:rgba(0,0,0,.8);transform:scale(1.08)}
+.fav-btn.on{color:var(--fav);background:rgba(20,20,25,.6)}
+.empty-state{
+  text-align:center;padding:56px 20px;color:var(--muted);border:1px dashed var(--border);border-radius:var(--radius);background:var(--card)
+}
+.empty-state b{color:var(--text);display:block;font-size:17px;margin-bottom:6px}
+
+/* Filters */
+.filters{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:14px 16px; margin-bottom:20px; display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap
+}
+.cat-chips{display:flex; gap:8px; flex-wrap:wrap; flex:1 1 100%; margin-bottom:4px}
+.chip{
+  border:1px solid var(--border); background:var(--bg-soft); color:var(--muted);
+  padding:7px 13px; border-radius:999px; font-size:13.5px; font-weight:600
+}
+.chip:hover{color:var(--text); border-color:var(--accent)}
+.chip.on{background:var(--accent); border-color:var(--accent); color:var(--accent-text)}
+.price-range{display:flex;align-items:center;gap:8px}
+.price-input{
+  width:120px; padding:8px 10px; border:1px solid var(--border); border-radius:9px; background:var(--bg-soft); color:var(--text)
+}
+.mini-btn,.btn{
+  border:1px solid var(--border); background:var(--card-2); color:var(--text);
+  padding:9px 15px; border-radius:9px; font-weight:600; font-size:14px
+}
+.mini-btn:hover,.btn:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.btn-primary{background:var(--accent); border-color:var(--accent); color:var(--accent-text)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+.btn-danger:hover{background:var(--danger);color:#fff}
+.btn:disabled,.mini-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Modal */
+.modal-wrap{
+  position:fixed;inset:0;background:rgba(5,8,14,.66);z-index:80;display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-wrap.on{display:flex}
+.modal{
+  background:var(--bg-soft); border:1px solid var(--border); border-radius:16px; width:100%; max-width:680px;
+  max-height:92vh; overflow-y:auto; box-shadow:var(--shadow); padding:22px;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.modal-head h2{margin:0;font-size:19px}
+.modal-close{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:9px; background:var(--bg-soft); color:var(--text)
+}
+.field textarea{min-height:90px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.err{color:var(--danger);font-size:13px;margin-top:6px;min-height:18px}
+.ok{color:var(--good);font-size:13px;margin-top:6px;min-height:18px}
+
+/* Photo uploader */
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:8px}
+.photo-tile{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--card-2)}
+.photo-tile img{width:100%;height:100%;object-fit:cover}
+.photo-tile .rm{
+  position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;
+  background:rgba(0,0,0,.62);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center
+}
+.photo-add{
+  aspect-ratio:1;border:1px dashed var(--border);border-radius:10px;background:transparent;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px
+}
+
+/* Ad detail */
+.detail-gallery{display:grid;grid-template-columns:140px 1fr;gap:14px}
+.detail-thumbs{display:flex;flex-direction:column;gap:8px}
+.detail-thumbs img{width:140px;height:96px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;opacity:.75}
+.detail-thumbs img.on{opacity:1;border-color:var(--accent)}
+.detail-main{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--card-2)}
+.detail-main img{width:100%;height:100%;object-fit:cover}
+.detail-flex{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+.detail-info{flex:1;min-width:260px}
+.detail-info h2{margin:0 0 6px;font-size:21px}
+.detail-info .d-price{font-size:26px;font-weight:800;color:var(--accent);margin:6px 0}
+.chips{margin:10px 0}
+.big-chip{display:inline-block;padding:4px 11px;border-radius:99px;font-size:12.5px;font-weight:600}
+.bg-soft{background:var(--card-2);color:var(--muted)}
+.bg-accent{background:var(--accent);color:var(--accent-text)}
+.seller-box{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:14px 0}
+.d-desc{white-space:pre-wrap;color:var(--muted)}
+.d-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* Chat */
+.chat-layout{display:grid;grid-template-columns:300px 1fr;gap:16px;height:600px}
+.chat-list{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow-y:auto}
+.chat-item{padding:12px 14px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:10px;align-items:center}
+.chat-item:hover{background:var(--card-2)}
+.chat-item.on{background:var(--card-2);box-shadow:inset 3px 0 0 var(--accent)}
+.chat-item .ci-name{font-weight:600;font-size:14px}
+.chat-item .ci-prev{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.chat-pane{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.chat-head{padding:12px 16px;border-bottom:1px solid var(--border);font-weight:700;display:flex;align-items:center;gap:10px}
+.msg-scroll{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:72%;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.4}
+.msg.mine{align-self:flex-end;background:var(--accent);color:var(--accent-text);border-bottom-right-radius:4px}
+.msg.theirs{align-self:flex-start;background:var(--card-2);border-bottom-left-radius:4px}
+.msg .addr{font-size:10.5px;opacity:.7;margin-top:3px}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
+.chat-input input{flex:1;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg-soft);color:var(--text)}
+
+/* Plana / subs */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:8px}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:6px}
+.plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.plan h3{margin:0;font-size:18px}
+.plan .pprice{font-size:26px;font-weight:800;color:var(--accent)}
+.plan ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+.plan li{margin:3px 0}
+.plan .pfoot{margin-top:auto;padding-top:14px}
+.pay-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap
+}
+.pay-card .pc-body{flex:1;min-width:200px}
+.pay-card .pc-user{font-weight:700;display:flex;align-items:center;gap:8px}
+.pay-card .pc-sub{font-size:13.5px;color:var(--muted);margin-top:3px}
+.pay-card .pc-badge{font-size:12.5px;font-weight:600}
+.bg-warn{background:var(--warn);color:#fff}
+.bg-good{background:var(--good);color:#fff}
+.pc-actions{display:flex;gap:8px}
+.pc-actions button{white-space:nowrap}
+
+/* Auth */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{
+  width:100%;max-width:420px;background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:30px;box-shadow:var(--shadow)
+}
+.auth-card .logo{justify-content:center;margin-bottom:6px}
+.auth-card h1{font-size:22px;text-align:center;margin:6px 0 4px}
+.auth-sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 20px}
+.tabs{display:flex;background:var(--card-2);border-radius:10px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:none;background:transparent;color:var(--muted);font-weight:600;padding:9px;border-radius:8px}
+.tabs button.on{background:var(--bg-soft);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.muted{color:var(--muted)}
+.row-2{display:flex;gap:12px}
+.row-2 .field{flex:1}
+@media(max-width:820px){
+  nav{order:3;width:100%;margin-left:0;margin-top:8px}
+  .header-in{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px}
+  main{padding-top:8px}
+  .detail-gallery{grid-template-columns:1fr}
+  .detail-thumbs{flex-direction:row;overflow-x:auto}
+  .detail-thumbs img{flex:0 0 auto}
+  .chat-layout{grid-template-columns:1fr;height:auto}
+  .chat-list{max-height:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== AUTH ===== -->
+<div class="auth-wrap" id="authWrap">
+  <div class="auth-card">
+    <div class="logo"><span class="logo-mark">ЖП</span><span>Железный пиксель<div></div></span></div>
+    <h1>Добро пожаловать</h1>
+    <p class="auth-sub">Маркетплейс компьютерной техники и комплектующих</p>
+    <div class="tabs">
+      <button id="tabIn" class="on" type="button">Вход</button>
+      <button id="tabReg" type="button">Регистрация</button>
+    </div>
+    <form id="authForm">
+      <div class="field">
+        <label for="aPhone">Номер телефона</label>
+        <input id="aPhone" name="phone" inputmode="tel" placeholder="+7 999 000 00 00" required>
+      </div>
+      <div class="field" id="aNameField" style="display:none">
+        <label for="aName">Имя / никнейм</label>
+        <input id="aName" name="name" maxlength="30" placeholder="Как вас называть?">
+      </div>
+      <div class="field">
+        <label for="aPass">Пароль</label>
+        <input id="aPass" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div id="authErr" class="err"></div>
+      <button type="submit" class="mini-btn" id="authSubmit" style="width:100%;background:var(--accent);border-color:var(--accent);color:var(--accent-text);border-radius:10px;margin-top:6px">Войти</button>
+    </form>
+    <div class="ok" id="authOk" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app" style="display:none">
+<header>
+  <div class="header-in">
+    <a class="logo" href="#" data-nav="catalog"><span class="logo-mark">ЖП</span><span>Железный пиксель<div style="font-weight:500;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px">маркетплейс</div></span></a>
+    <nav>
+      <button class="nav-btn active" data-nav="catalog" type="button">Каталог</button>
+      <button class="nav-btn" data-nav="myads" type="button">Мои объявления</button>
+      <button class="nav-btn" data-nav="favorites" type="button">Избранное</button>
+      <button class="nav-btn badge" data-nav="chats" type="button">Чаты <span class="dot" id="chatDot" style="display:none">0</span></button>
+      <button class="nav-btn" data-nav="plans" type="button">Подписка</button>
+      <button class="nav-btn" data-nav="admin" id="adminNavBtn" type="button" style="display:none">Админ</button>
+    </nav>
+    <div class="header-right">
+      <button class="theme-btn" id="themeBtn" title="Переключить тему" type="button"></button>
+      <div class="user-chip">
+        <span class="avatar" id="uAvatar"></span>
+        <span class="uname" id="uName"></span>
+        <button class="logout-btn" id="logoutBtn" type="button">Выйти</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+
+  <!-- CATALOG -->
+  <section class="view on" id="view-catalog" data-title="Каталог">
+    <div class="page-head">
+      <div>
+        <h1>Каталог</h1>
+        <p id="catCount"></p>
+      </div>
+      <button class="btn btn-primary" data-nav="myads" type="button" id="newAdBtn">+ Разместить объявление</button>
+    </div>
+    <div class="filters">
+      <div class="cat-chips" id="catChips"></div>
+      <div class="price-range">
+        <input class="price-input" id="priceFrom" aria-label="Цена от" inputmode="numeric" placeholder="Цена от, ₽">
+        <span class="muted">—</span>
+        <input class="price-input" id="priceTo" aria-label="Цена до" inputmode="numeric" placeholder="до, ₽">
+      </div>
+      <button class="mini-btn" id="clearFilter" type="button">Сбросить</button>
+    </div>
+    <div class="grid" id="catalogGrid"></div>
+    <div class="empty-state" id="catalogEmpty" style="display:none">
+      <b>Здесь пока пусто</b>
+      Объявления появятся, когда их разместят продавцы.
+    </div>
+  </section>
+
+  <!-- MY ADS -->
+  <section class="view" id="view-myads" data-title="Мои объявления">
+    <div class="page-head">
+      <div>
+        <h1>Мои объявления</h1>
+        <p id="myAdsLimit"></p>
+      </div>
+      <button class="btn btn-primary" id="newAdBtn2" type="button">+ Разместить объявление</button>
+    </div>
+    <div class="grid" id="myGrid"></div>
+    <div class="empty-state" id="myEmpty" style="display:none">
+      <b>У вас пока нет объявлений</b>
+      Нажмите «Разместить объявление», чтобы выставить товар.
+    </div>
+  </section>
+
+  <!-- FAVORITES -->
+  <section class="view" id="view-favorites" data-title="Избранное">
+    <div class="page-head"><div><h1>Избранное</h1><p id="favCount"></p></div></div>
+    <div class="grid" id="favGrid"></div>
+    <div class="empty-state" id="favEmpty" style="display:none">
+      <b>Ничего не добавлено</b>
+      Нажимайте на сердечко возле объявлений, чтобы сохранять их сюда.
+    </div>
+  </section>
+
+  <!-- CHATS -->
+  <section class="view" id="view-chats" data-title="Чаты">
+    <div class="page-head"><div><h1>Чаты</h1><p>Переписки с продавцами и покупателями</p></div></div>
+    <div class="chat-layout" id="chatLayout"></div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="view" id="view-plans" data-title="Подписка">
+    <div class="page-head">
+      <div><h1>Подписка</h1><p id="mySubText"></p></div>
+    </div>
+    <div class="plans" id="plansGrid"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="view" id="view-admin" data-title="Админ">
+    <div class="page-head"><div><h1>Админ-панель</h1><p>Подтверждение оплаты подписок</p></div></div>
+    <div id="adminPendingInfo" class="muted" style="margin-bottom:10px"></div>
+    <div id="adminPendingList"></div>
+    <div class="empty-state" id="adminEmpty" style="display:none">
+      <b>Ожидающих подтверждения нет</b>
+      Заявки на оплату подписок появятся здесь.
+    </div>
+    <div id="adminRecentWrap" style="margin-top:28px">
+      <h2 style="font-size:17px;margin:0 0 8px">История подтверждений</h2>
+      <div id="adminRecentList"></div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- ===== MODAL: ad form ===== -->
+<div class="modal-wrap" id="adModalWrap">
+  <div class="modal">
+    <div class="modal-head"><h2 id="adFormTitle">Новое объявление</h2><button class="modal-close" data-close="adModalWrap" type="button">✕</button></div>
+    <form id="adForm">
+      <input type="hidden" id="adId">
+      <div class="field">
+        <label for="adTitle">Название</label>
+        <input id="adTitle" maxlength="80" required>
+      </div>
+      <div class="field row-2">
+        <div class="field" style="margin:0">
+          <label for="adCat">Категория</label>
+          <select id="adCat"></select>
+        </div>
+        <div class="field" style="margin:0">
+          <label for="adPrice">Цена, ₽</label>
+          <input id="adPrice" inputmode="numeric" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="adDesc">Описание</label>
+        <textarea id="adDesc" maxlength="2000" placeholder="Состояние, характеристики, комплектность…"></textarea>
+      </div>
+      <div class="field">
+        <label>Фотографии <span class="hint" id="photoLimitHint" style="display:inline"></span></label>
+        <input type="file" id="adPhotosInput" aria-label="Добавить фотографии" accept="image/*" multiple hidden>
+        <div class="photo-grid" id="adPhotoGrid"></div>
+        <button class="mini-btn" id="addPhotoBtn" type="button" style="margin-top:8px">+ Добавить фото</button>
+      </div>
+      <div id="adFormErr" class="err"></div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Сохранить объявление</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL: ad detail ===== -->
+<div class="modal-wrap" id="detailWrap">
+  <div class="modal" style="max-width:840px">
+    <div class="modal-head"><h2 id="detailOwner"></h2><button class="modal-close" data-close="detailWrap" type="button">✕</button></div>
+    <div class="detail-gallery">
+      <div class="detail-thumbs" id="detailThumbs"></div>
+      <div class="detail-main" id="detailMain"></div>
+    </div>
+    <div class="detail-flex">
+      <div class="detail-info">
+        <h2 id="detailTitle"></h2>
+        <div class="d-price" id="detailPrice"></div>
+        <div class="chips"><span class="big-chip bg-soft" id="detailCat"></span></div>
+        <p class="d-desc" id="detailDesc"></p>
+        <div class="d-actions">
+          <button class="btn btn-primary" id="detailFav" type="button">♥ В избранное</button>
+          <button class="btn" id="detailChat" type="button">✉ Написать продавцу</button>
+          <button class="btn btn-danger" id="detailDelete" type="button" style="display:none">Удалить объявление</button>
+        </div>
+      </div>
+      <div class="seller-box" style="flex:1;max-width:320px;min-width:240px">
+        <div style="font-weight:700;margin-bottom:4px">Продавец</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <span class="avatar" id="detailAvatar"></span>
+          <div>
+            <div style="font-weight:600" id="detailSellerName"></div>
+            <div class="muted" style="font-size:12.5px" id="detailSellerPhone"></div>
+          </div>
+        </div>
+        <div class="muted" style="font-size:13px" id="detailDate"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: payment ===== -->
+<div class="modal-wrap" id="payWrap">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head"><h2>Оплата подписки</h2><button class="modal-close" data-close="payWrap" type="button">✕</button></div>
+    <div id="payBody"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: chat ===== -->
+<div class="modal-wrap" id="chatModalWrap">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head"><h2 id="chatModalHead"></h2><button class="modal-close" data-close="chatModalWrap" type="button">✕</button></div>
+    <div style="height:360px;display:flex;flex-direction:column">
+      <div class="msg-scroll" id="chatModalMsgs" style="border:1px solid var(--border);border-radius:10px;background:var(--card)"></div>
+      <div class="chat-input">
+        <input id="chatModalInput" aria-label="Сообщение" placeholder="Сообщение…">
+        <button class="btn btn-primary" id="chatModalSend" type="button">Отправить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= DATA (общий сервер, API) ================= */
+const CATS = [
+  {id:"components", label:"Комплектующие"},
+  {id:"monitors", label:"Мониторы"},
+  {id:"keyboards", label:"Клавиатуры"},
+  {id:"mice", label:"Мышки"},
+  {id:"headphones", label:"Наушники"},
+  {id:"microphones", label:"Микрофоны"},
+  {id:"laptops", label:"Ноутбуки"},
+  {id:"gaming", label:"Игровые ПК"},
+  {id:"office", label:"Офисные ПК"}
+];
+const SUBSCRIPTIONS = {
+  none:  {name:"Без подписки", limit:5,  photo:5},
+  base:  {name:"Base",        limit:10, photo:10},
+  pro:   {name:"Professional",limit:20, photo:15},
+  premium:{name:"Premium",    limit:40, photo:20}
+};
+const PLAN_PRICES = {
+  base:  {m:99,  d6:399,  y:699},
+  pro:   {m:249, d6:1299,  y:1999},
+  premium:{m:349, d6:1999, y:3499}
+};
+const SELLER_PHONE = "+7 999 559 58 48";
+const ADMIN_PHONE = "+7 999 559 58 48";
+
+const CTX = { me:null, user:null, ads:[], favIds:[], myAds:[], favAds:[], chats:[], pendingPayments:[], paymentHistory:[] };
+let catFilter="all"; let priceFrom=""; let priceTo="";
+
+/* ---------- API helpers ---------- */
+function token(){ return localStorage.getItem("zhp_token") || ""; }
+async function api(path, opts){
+  opts = opts || {};
+  const h = { "Content-Type":"application/json" };
+  const t = token();
+  if (t) h["Authorization"] = "Bearer " + t;
+  const res = await fetch(path, { method: opts.method||"GET", headers:h, body: opts.body?JSON.stringify(opts.body):undefined });
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok) { const e = new Error(data.error || ("Ошибка " + res.status)); e.status = res.status; throw e; }
+  return data;
+}
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtPrice(n){ n=Number(n)||0; return n.toLocaleString("ru-RU")+" ₽"; }
+function plural(n){ const n2=n%100, n10=n%10; let w="объявлений"; if(n2<10||n2>20){ if(n10===1) w="объявление"; else if(n10>=2&&n10<=4) w="объявления"; } return n+" "+w; }
+function normalizePhone(p){ return (p||"").replace(/[^\d+]/g,"").replace(/^8(?=\d)/,"+7"); }
+function relDate(ms){ const d=new Date(ms), now=new Date(); const diff=Math.floor((now-ms)/864e5); if(diff<=0) return "сегодня"; if(diff===1) return "вчера"; return d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}); }
+
+const currentUser = () => CTX.user;
+const adLimit = () => SUBSCRIPTIONS[(CTX.user&&CTX.user.sub)||"none"];
+const isAdmin = () => !!(CTX.user && normalizePhone(CTX.user.phone)===normalizePhone(ADMIN_PHONE));
+const getFavs = () => CTX.favIds.slice();
+const getAds = () => CTX.ads.slice().sort((a,b)=>b.createdAt-a.createdAt);
+
+/* ================= AUTH ================= */
+const authWrap=document.getElementById("authWrap");
+const appWrap=document.getElementById("app");
+let authMode="login";
+
+function setAuthMode(m){
+  authMode=m;
+  document.getElementById("tabIn").classList.toggle("on",m==="login");
+  document.getElementById("tabReg").classList.toggle("on",m==="register");
+  document.getElementById("aNameField").style.display = m==="register"?"":"none";
+  document.getElementById("authSubmit").textContent = m==="register"?"Создать аккаунт":"Войти";
+  clearAuthMsg();
+}
+function clearAuthMsg(){ document.getElementById("authErr").textContent=""; document.getElementById("authOk").textContent=""; }
+document.getElementById("tabIn").onclick=()=>setAuthMode("login");
+document.getElementById("tabReg").onclick=()=>setAuthMode("register");
+
+document.getElementById("authForm").onsubmit=async function(e){
+  e.preventDefault(); clearAuthMsg();
+  const phone=normalizePhone(document.getElementById("aPhone").value);
+  const pass=document.getElementById("aPass").value.trim();
+  const name=document.getElementById("aName").value.trim();
+  const err=document.getElementById("authErr");
+  const okEl=document.getElementById("authOk");
+  const btn=document.getElementById("authSubmit");
+  if(phone.length<11){ err.textContent="Введите корректный номер телефона."; return; }
+  if(pass.length<4){ err.textContent="Пароль должен быть не короче 4 символов."; return; }
+  if(authMode==="register" && !name){ err.textContent="Введите имя или никнейм."; return; }
+  btn.disabled=true; btn.textContent="Загрузка…";
+  try{
+    let data;
+    if(authMode==="register"){
+      data = await api("/api/register", { method:"POST", body:{ phone, name, password:pass } });
+    }else{
+      data = await api("/api/login", { method:"POST", body:{ phone, password:pass } });
+    }
+    localStorage.setItem("zhp_token", data.user.token);
+    CTX.user = data.user;
+    CTX.me = data.user.id;
+    authWrap.style.display="none";
+    appWrap.style.display="";
+    renderAll();
+    switchView("catalog");
+  }catch(ex){
+    err.textContent = ex.message;
+  }finally{
+    btn.disabled=false; btn.textContent = authMode==="register"?"Создать аккаунт":"Войти";
+  }
+};
+
+function logout(){
+  localStorage.removeItem("zhp_token");
+  CTX.user=null; CTX.me=null; CTX.ads=[]; CTX.favIds=[]; CTX.myAds=[]; CTX.chats=[];
+  appWrap.style.display="none"; authWrap.style.display="";
+  setAuthMode("login");
+  document.getElementById("aPhone").value="";
+  document.getElementById("aPass").value="";
+}
+document.getElementById("logoutBtn").onclick=logout;
+
+/* ================= ROUTING ================= */
+const viewNames=["catalog","myads","favorites","chats","plans","admin"];
+function switchView(v){ viewNames.forEach(n=>{ const el=document.getElementById("view-"+n); el.classList.toggle("on",n===v); }); document.querySelectorAll(".nav-btn[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===v)); renderView(v); window.scrollTo(0,0); }
+document.querySelectorAll(".nav-btn[data-nav]").forEach(b=>{ b.onclick=()=>switchView(b.dataset.nav); });
+document.querySelectorAll("a.logo").forEach(a=>{ a.onclick=e=>{ e.preventDefault(); switchView("catalog"); }; });
+
+function renderAll(){
+  if(!CTX.user) return;
+  document.getElementById("uName").textContent=CTX.user.name;
+  document.getElementById("uAvatar").textContent=(CTX.user.name||"?")[0].toUpperCase();
+  updateUnreadDot();
+  const adminBtn=document.getElementById("adminNavBtn");
+  if(adminBtn) adminBtn.style.display=isAdmin()?"":"none";
+  renderCatalog(); renderFavs(); renderMyAds(); renderPlans(); renderChats(); renderAdmin();
+}
+function renderView(v){
+  if(v==="catalog") renderCatalog();
+  if(v==="myads") renderMyAds();
+  if(v==="favorites") renderFavs();
+  if(v==="chats") renderChats();
+  if(v==="plans") renderPlans();
+  if(v==="admin") renderAdmin();
+}
+
+/* ================= THEME ================= */
+function themeIcon(){
+  const light=document.documentElement.getAttribute("data-theme")==="light";
+  return light?"<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg>"
+          :"<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg>";
+}
+function applyTheme(){ document.getElementById("themeBtn").innerHTML=themeIcon(); }
+document.getElementById("themeBtn").onclick=()=>{
+  const cur=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";
+  const next=cur==="light"?"dark":"light";
+  document.documentElement.setAttribute("data-theme",next);
+  localStorage.setItem("zhp_theme",next); applyTheme();
+};
+(function(){ const t=localStorage.getItem("zhp_theme"); if(t==="light") document.documentElement.setAttribute("data-theme","light"); })();
+applyTheme();
+
+/* ================= CATALOG ================= */
+function renderCatalog(){
+  if(!CTX.user) return;
+  const chips=document.getElementById("catChips");
+  chips.innerHTML="";
+  const cats=[{id:"all",label:"Все"}].concat(CATS);
+  cats.forEach(c=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip"+(catFilter===c.id?" on":""); b.textContent=c.label;
+    b.onclick=()=>{ catFilter=c.id; renderCatalog(); };
+    chips.appendChild(b);
+  });
+  const pf=parseFloat(priceFrom), pt=parseFloat(priceTo);
+  const filtered=getAds().filter(a=>{
+    if(catFilter!=="all" && a.category!==catFilter) return false;
+    if(!isNaN(pf) && a.price<pf) return false;
+    if(!isNaN(pt) && a.price>pt) return false;
+    return true;
+  });
+  document.getElementById("catCount").textContent= plural(filtered.length)+" в каталоге";
+  const grid=document.getElementById("catalogGrid");
+  grid.innerHTML="";
+  document.getElementById("catalogEmpty").style.display= filtered.length?"none":"";
+  filtered.forEach(a=>{ grid.appendChild(adCard(a)); });
+}
+document.getElementById("clearFilter").onclick=()=>{ catFilter="all"; priceFrom=""; priceTo=""; document.getElementById("priceFrom").value=""; document.getElementById("priceTo").value=""; renderCatalog(); };
+
+function adCard(a){
+  const card=document.createElement("div");
+  card.className="ad-card";
+  const photo=a.photos&&a.photos[0];
+  const isFav=getFavs().includes(a.id);
+  const isMine=CTX.user && a.ownerId===CTX.user.id;
+  card.innerHTML=
+    '<div class="ad-photo"><img src="'+esc(photo||placeholderImg())+'" alt=""><span class="ph-count">'+((a.photos?a.photos.length:0))+' фото</span></div>'+
+    '<button type="button" class="fav-btn'+(isFav?' on':'')+'" title="В избранное">'+(isFav?heartsvg(true):heartsvg(false))+'</button>'+
+    '<div class="ad-body">'+
+      '<div class="ad-title">'+esc(a.title)+'</div>'+
+      '<div class="ad-price">'+fmtPrice(a.price)+'</div>'+
+      '<div class="ad-meta">'+esc(catLabel(a.category))+' · '+relDate(a.createdAt)+(isMine?' · вы':"")+'</div>'+
+    '</div>';
+  card.querySelector(".fav-btn").onclick=e=>{ e.stopPropagation(); toggleFav(a.id); };
+  card.onclick=()=>openDetail(a.id);
+  return card;
+}
+function catLabel(id){ const c=CATS.find(x=>x.id===id); return c?c.label:id; }
+function placeholderImg(){
+  return "data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='%23222a36'/><g fill='none' stroke='%235a6472' stroke-width='12'><rect x='70' y='80' width='120' height='80' rx='10'/><rect x='210' y='80' width='120' height='80' rx='10'/><rect x='120' y='160' width='160' height='80' rx='10'/></g></svg>");
+}
+function heartsvg(on){
+  if(on) return "<svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor'><path d='M12 21s-7-4.5-9.5-9C.8 8.6 2.4 5 6 5c2.2 0 3.6 1.2 6 3.7C15.4 6.2 16.8 5 19 5c3.6 0 5.2 3.6 3.5 7-2.5 4.5-9.5 9-9.5 9z'/></svg>";
+  return "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'><path d='M12 21s-7-4.5-9.5-9C.8 8.6 2.4 5 6 5c2.2 0 3.6 1.2 6 3.7C15.4 6.2 16.8 5 19 5c3.6 0 5.2 3.6 3.5 7-2.5 4.5-9.5 9-9.5 9z'/></svg>";
+}
+
+/* price inputs */
+document.getElementById("priceFrom").oninput=e=>{ priceFrom=e.target.value; };
+document.getElementById("priceTo").oninput=e=>{ priceTo=e.target.value; };
+["priceFrom","priceTo"].forEach(id=>{
+  document.getElementById(id).addEventListener("change",()=>renderCatalog());
+});
+
+/* ================= FAVORITES ================= */
+async function toggleFav(id){
+  try{
+    const d = await api("/api/favorites/"+id+"/toggle", { method:"POST" });
+    CTX.favIds = d.ids || [];
+    await loadFavAds();
+    renderAll();
+  }catch(ex){ alert(ex.message); }
+}
+async function loadFavAds(){
+  try{ const d = await api("/api/favorites"); CTX.favIds=d.ids||[]; CTX.favAds=d.ads||[]; }
+  catch(e){ CTX.favAds=[]; }
+}
+function renderFavs(){
+  if(!CTX.user) return;
+  const ads=CTX.favAds;
+  document.getElementById("favCount").textContent= plural(ads.length)+" в избранном";
+  const grid=document.getElementById("favGrid"); grid.innerHTML="";
+  document.getElementById("favEmpty").style.display= ads.length?"none":"";
+  ads.forEach(a=>grid.appendChild(adCard(a)));
+}
+
+/* ================= MY ADS ================= */
+async function loadMyAds(){
+  try{
+    const d = await api("/api/my-ads");
+    CTX.myAds = d.ads || [];
+    document.getElementById("myAdsLimit").textContent= CTX.myAds.length+"/"+adLimit().limit+" объявлений · до "+adLimit().photo+" фото в каждом";
+    const grid=document.getElementById("myGrid"); grid.innerHTML="";
+    document.getElementById("myEmpty").style.display= CTX.myAds.length?"none":"";
+    CTX.myAds.forEach(a=>grid.appendChild(adCard(a)));
+  }catch(e){}
+}
+function renderMyAds(){ if(CTX.user) loadMyAds(); }
+document.getElementById("newAdBtn").onclick=()=>openAdForm();
+document.getElementById("newAdBtn2").onclick=()=>openAdForm();
+
+/* ================= AD FORM ================= */
+let pendingPhotos=[];
+function openAdForm(existing){
+  const lim=adLimit();
+  if(!existing && CTX.myAds.length>=lim.limit){ alert("Лимит объявлений исчерпан ("+lim.limit+"). Обновите подписку."); switchView("plans"); return; }
+  pendingPhotos=existing&&existing.photos?existing.photos.slice():[];
+  document.getElementById("adId").value=existing?existing.id:"";
+  document.getElementById("adFormTitle").textContent= existing?"Редактировать объявление":"Новое объявление";
+  document.getElementById("adTitle").value=existing?existing.title:"";
+  document.getElementById("adCat").innerHTML=CATS.map(c=>'<option value="'+c.id+'"'+(existing&&existing.category===c.id?' selected':'')+'>'+esc(c.label)+'</option>').join("");
+  document.getElementById("adPrice").value=existing?existing.price:"";
+  document.getElementById("adDesc").value=existing?existing.description:"";
+  document.getElementById("photoLimitHint").textContent="("+lim.photo+" макс.)";
+  renderPhotoGrid();
+  document.getElementById("adFormErr").textContent="";
+  openModal("adModalWrap");
+  document.getElementById("adPhotosInput").value="";
+}
+function renderPhotoGrid(){
+  const lim=adLimit().photo;
+  const grid=document.getElementById("adPhotoGrid"); grid.innerHTML="";
+  pendingPhotos.forEach((p,i)=>{
+    const t=document.createElement("div"); t.className="photo-tile";
+    t.innerHTML='<img src="'+p+'"><button type="button" class="rm" title="Удалить">✕</button>';
+    t.querySelector(".rm").onclick=()=>{ pendingPhotos.splice(i,1); renderPhotoGrid(); };
+    grid.appendChild(t);
+  });
+  const add=document.createElement("button"); add.type="button"; add.className="photo-add";
+  add.textContent="+"+(''+(lim-pendingPhotos.length))+" фото";
+  add.onclick=()=>{
+    if(pendingPhotos.length>=lim){ alert("Достигнут лимит фото: "+lim); return; }
+    document.getElementById("adPhotosInput").click();
+  };
+  grid.appendChild(add);
+  document.getElementById("addPhotoBtn").style.display= pendingPhotos.length>=lim?"none":"inline-block";
+}
+document.getElementById("addPhotoBtn").onclick=()=>document.getElementById("adPhotosInput").click();
+document.getElementById("adPhotosInput").onchange=function(){
+  const lim=adLimit().photo;
+  const files=Array.from(this.files||[]);
+  const space=lim-pendingPhotos.length;
+  if(space<=0){ alert("Достигнут лимит фото: "+lim); this.value=""; return; }
+  const take=files.slice(0,space);
+  let done=0;
+  take.forEach(f=>{
+    const reader=new FileReader();
+    reader.onload=function(ev){
+      const img=new Image();
+      img.onload=function(){
+        const data=compress(img,ev.target.result);
+        pendingPhotos.push(data); done++;
+        if(done>=take.length){ renderPhotoGrid(); }
+      };
+      img.src=ev.target.result;
+    };
+    reader.readAsDataURL(f);
+  });
+  this.value="";
+};
+function compress(img,dataUrl){
+  const MAX=900;
+  let w=img.width,h=img.height;
+  if(w>MAX||h>MAX){ const r=Math.min(MAX/w,MAX/h); w=Math.round(w*r); h=Math.round(h*r); }
+  const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+  cv.getContext("2d").drawImage(img,0,0,w,h);
+  try{ return cv.toDataURL("image/jpeg",0.75); }catch(e){ return dataUrl; }
+}
+document.getElementById("adForm").onsubmit=async function(e){
+  e.preventDefault();
+  const id=document.getElementById("adId").value;
+  const title=document.getElementById("adTitle").value.trim();
+  const cat=document.getElementById("adCat").value;
+  const price=parseInt(document.getElementById("adPrice").value,10);
+  const desc=document.getElementById("adDesc").value.trim();
+  const err=document.getElementById("adFormErr");
+  if(!title){ err.textContent="Укажите название."; return; }
+  if(isNaN(price)||price<0){ err.textContent="Укажите корректную цену."; return; }
+  if(!cat){ err.textContent="Выберите категорию."; return; }
+  try{
+    if(id){
+      await api("/api/ads/"+id, { method:"PUT", body:{ title, category:cat, price, description:desc, photos: pendingPhotos } });
+    }else{
+      await api("/api/ads", { method:"POST", body:{ title, category:cat, price, description:desc, photos:pendingPhotos } });
+    }
+    closeModal("adModalWrap");
+    await loadMyAds();
+    await loadCatalog();
+  }catch(ex){ err.textContent = ex.message; }
+};
+
+/* ================= DETAIL ================= */
+let detailAd=null;
+async function openDetail(id){
+  try{
+    const d = await api("/api/ads/"+id);
+    detailAd = d.ad;
+    const seller = d.seller || {name:"Без имени", phone:"", id:""};
+    document.getElementById("detailOwner").textContent="Объявление";
+    document.getElementById("detailTitle").textContent=detailAd.title;
+    document.getElementById("detailPrice").textContent=fmtPrice(detailAd.price);
+    document.getElementById("detailCat").textContent=catLabel(detailAd.category);
+    document.getElementById("detailDesc").textContent=detailAd.description||"Описание не указано.";
+    document.getElementById("detailSellerName").textContent=seller.name||"Без имени";
+    document.getElementById("detailSellerPhone").textContent=seller.phone||"нет телефона";
+    document.getElementById("detailAvatar").textContent=(seller.name||"?")[0].toUpperCase();
+    document.getElementById("detailDate").textContent="Размещено "+relDate(detailAd.createdAt);
+    const thumbs=document.getElementById("detailThumbs"); thumbs.innerHTML="";
+    const main=document.getElementById("detailMain");
+    const photos=detailAd.photos&&detailAd.photos.length?detailAd.photos:[placeholderImg()];
+    photos.forEach((p,i)=>{
+      const im=document.createElement("img"); im.src=p; im.className=i===0?"on":""; im.title="Фото "+(i+1);
+      im.onclick=()=>{ main.innerHTML='<img src="'+p+'">'; thumbs.querySelectorAll("img").forEach(x=>x.classList.remove("on")); im.classList.add("on"); };
+      thumbs.appendChild(im);
+    });
+    main.innerHTML='<img src="'+photos[0]+'">';
+    const isFav=getFavs().includes(detailAd.id);
+    const fb=document.getElementById("detailFav"); fb.innerHTML=(isFav?"♥ В избранном":"♥ В избранное");
+    document.getElementById("detailDelete").style.display= detailAd.ownerId===CTX.user.id?"":"none";
+    openModal("detailWrap");
+  }catch(ex){ alert(ex.message); }
+}
+document.getElementById("detailFav").onclick=()=>{ if(detailAd){ toggleFav(detailAd.id); const fb=document.getElementById("detailFav"); fb.innerHTML=(getFavs().includes(detailAd.id)?"♥ В избранном":"♥ В избранное"); } };
+document.getElementById("detailChat").onclick=()=>{ if(detailAd){ closeModal("detailWrap"); openChatWith(detailAd.ownerId, detailAd.title); } };
+document.getElementById("detailDelete").onclick=async function(){
+  if(!detailAd) return;
+  if(confirm("Удалить объявление «"+detailAd.title+"»?")){
+    try{ await api("/api/ads/"+detailAd.id, { method:"DELETE" }); closeModal("detailWrap"); await loadMyAds(); await loadCatalog(); }
+    catch(ex){ alert(ex.message); }
+  }
+};
+
+/* ================= CHAT ================= */
+function unreadCount(){ return (CTX.chats||[]).filter(c=>c.unread).length; }
+function updateUnreadDot(){
+  const unead=unreadCount();
+  const dot=document.getElementById("chatDot");
+  dot.style.display=unead?"":"none"; dot.textContent=unead;
+}
+async function loadChats(){
+  try{
+    const d = await api("/api/chats");
+    CTX.chats = d.chats || [];
+    updateUnreadDot();
+    renderChats();
+  }catch(e){}
+}
+function openChatWith(otherId, adTitle){
+  if(otherId===CTX.user.id){ return; }
+  switchView("chats"); setActiveChat(otherId);
+}
+function setActiveChat(them){
+  CTX.activeChat=them;
+  if(them){ api("/api/chat/"+them+"/read", { method:"POST" }).then(loadChats); }
+  renderChats();
+}
+function renderChats(){
+  if(!CTX.user) return;
+  const me=CTX.user.id;
+  const layout=document.getElementById("chatLayout");
+  let html='<div class="chat-list">';
+  const persons = CTX.chats || [];
+  if(!persons.length) html+='<div class="empty-state" style="border:none">Переписок пока нет.<br>Нажмите «Написать продавцу» на объявлении.</div>';
+  persons.forEach(c=>{
+    const msgs=c.msgs||[];
+    const last=msgs[msgs.length-1];
+    html+='<div class="chat-item'+(CTX.activeChat===c.with?' on':'')+'" data-cid="'+c.with+'">'+
+      '<span class="avatar">'+esc((c.name||"?")[0].toUpperCase())+'</span>'+
+      '<div><div class="ci-name">'+esc(c.name)+(c.unread?' <span style="color:var(--fav)">●</span>':"")+'</div>'+
+      '<div class="ci-prev">'+(last?esc(last.text):"Нет сообщений")+'</div></div></div>';
+  });
+  html+='</div>';
+  html+='<div class="chat-pane">';
+  const active=CTX.activeChat;
+  if(active){
+    const c = persons.find(x=>x.with===active);
+    const msgs = c?c.msgs||[]:[];
+    html+='<div class="chat-head"><span class="avatar">'+esc(((c&&c.name)||"?")[0].toUpperCase())+'</span> '+esc((c&&c.name)||"Пользователь")+'</div>';
+    html+='<div class="msg-scroll" id="activeMsgs">';
+    (msgs||[]).forEach(m=>{
+      const mine=m.from===me;
+      const whenTxt = m.when ? new Date(m.when).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}) : "";
+      html+='<div class="msg '+(mine?"mine":"theirs")+'">'+esc(m.text)+'<div class="addr">'+whenTxt+'</div></div>';
+    });
+    if(!(msgs||[]).length) html+='<div style="color:var(--muted);text-align:center;margin:auto">Напишите первое сообщение</div>';
+    html+='</div>';
+    html+='<div class="chat-input"><input id="chatInput" aria-label="Сообщение" placeholder="Сообщение…"><button class="btn btn-primary" id="chatSend" type="button">Отправить</button></div>';
+  }else{
+    html+='<div style="display:flex;align-items:center;justify-content:center;color:var(--muted)">Выберите переписку слева</div>';
+  }
+  html+='</div>';
+  layout.innerHTML=html;
+  layout.querySelectorAll(".chat-item").forEach(it=>{ it.onclick=()=>setActiveChat(it.dataset.cid); });
+  const send=document.getElementById("chatSend"); const inp=document.getElementById("chatInput");
+  if(send&&inp){
+    const doSend=async ()=>{ if(inp.value&&inp.value.trim()){ await sendMsg(active, inp.value); inp.value=""; } };
+    send.onclick=doSend;
+    inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); doSend(); } };
+    const sc=document.getElementById("activeMsgs"); if(sc) sc.scrollTop=sc.scrollHeight;
+  }
+}
+async function sendMsg(to,text){
+  text=(text||"").trim(); if(!text||!to) return;
+  try{ await api("/api/chat/"+to, { method:"POST", body:{ text } }); await loadChats(); CTX.activeChat=to; renderChats(); }
+  catch(ex){ alert(ex.message); }
+}
+
+/* ================= PLANS ================= */
+function subLabel(s){ return SUBSCRIPTIONS[s]?SUBSCRIPTIONS[s].name:s; }
+function renderPlans(){
+  if(!CTX.user) return;
+  const u=CTX.user;
+  const exp=u.subUntil?new Date(u.subUntil).toLocaleDateString("ru-RU"):"—";
+  document.getElementById("mySubText").textContent=
+    (u.sub&&u.sub!=="none"?("Текущая подписка: "+subLabel(u.sub)+" · действует до "+exp+" · лимит "+SUBSCRIPTIONS[u.sub].limit+" объявлений, "+SUBSCRIPTIONS[u.sub].photo+" фото")
+      :"Подписка не оформлена · базовые лимиты: 5 объявлений, 5 фото на объявление");
+  const grid=document.getElementById("plansGrid"); grid.innerHTML="";
+  const defs=[
+    {k:"base",f:false,p:PLAN_PRICES.base},
+    {k:"pro",f:true,p:PLAN_PRICES.pro},
+    {k:"premium",f:false,p:PLAN_PRICES.premium}
+  ];
+  defs.forEach(d=>{
+    const sub=SUBSCRIPTIONS[d.k];
+    const active=u.sub===d.k;
+    const el=document.createElement("div");
+    el.className="plan"+(d.f?" featured":"");
+    el.innerHTML='<h3>'+sub.name+'</h3>'+
+      '<div class="pprice">'+fmtPrice(d.p.m)+'<span class="muted" style="font-size:14px">/ мес</span></div>'+
+      '<ul><li>До '+sub.limit+' объявлений</li><li>До '+sub.photo+' фото на объявление</li></ul>'+
+      '<div style="margin-top:10px;font-size:13px;color:var(--muted)">Также: '+fmtPrice(d.p.d6)+' за 6 мес · '+fmtPrice(d.p.y)+' за год</div>'+
+      '<div class="pfoot">'+(active?'<button class="btn" disabled style="width:100%">Активна</button>':'<button class="btn btn-primary" data-pick="'+d.k+'" style="width:100%">Оформить</button>')+'</div>';
+    grid.appendChild(el);
+    const pick=el.querySelector("[data-pick]");
+    if(pick) pick.onclick=()=>openPay(d.k);
+  });
+}
+function openPay(k){
+  const sub=SUBSCRIPTIONS[k]; const p=PLAN_PRICES[k];
+  const b=document.getElementById("payBody");
+  b.innerHTML=
+    '<div style="font-size:15px;margin-bottom:8px">Подписка <b>'+sub.name+'</b></div>'+
+    '<div style="font-size:13px;color:var(--muted);margin-bottom:16px">Лимит: '+sub.limit+' объявлений · '+sub.photo+' фото на объявление</div>'+
+    '<div class="field"><label>Выберите срок</label><select id="payTerm">'+
+      '<option value="m">1 месяц — '+fmtPrice(p.m)+'</option>'+
+      '<option value="d6">6 месяцев — '+fmtPrice(p.d6)+'</option>'+
+      '<option value="y">1 год — '+fmtPrice(p.y)+'</option></select></div>'+
+    '<div style="background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:6px 0 12px">'+
+      '<div style="font-weight:700;margin-bottom:4px">Оплата по номеру телефона (СБП)</div>'+
+      '<div style="font-size:22px;font-weight:800;color:var(--accent);letter-spacing:.5px">'+SELLER_PHONE+'</div>'+
+      '<div class="hint" style="margin-top:6px">Переведите сумму по этому номеру и нажмите «Я оплатил». Подписка активируется вручную админом после подтверждения платёжа.</div>'+
+    '</div>'+
+    '<div id="payErr" class="err"></div>'+
+    '<button class="btn btn-primary" id="payConfirm" style="width:100%">Я оплатил, отправить на подтверждение</button>';
+  openModal("payWrap");
+  document.getElementById("payConfirm").onclick=async ()=>{
+    const term=document.getElementById("payTerm").value;
+    const errEl=document.getElementById("payErr");
+    try{
+      await api("/api/payments/submit", { method:"POST", body:{ plan:k, term } });
+      closeModal("payWrap");
+      alert("Заявка отправлена на подтверждение. Подписка активируется после проверки платежа администратором.");
+      switchView(isAdmin()?"admin":"myads");
+    }catch(ex){ errEl.textContent = ex.message; }
+  };
+}
+
+/* ================= ADMIN ================= */
+async function loadAdmin(){
+  try{
+    const p = await api("/api/admin/payments/pending");
+    CTX.pendingPayments = p.payments || [];
+    const h = await api("/api/admin/payments/history");
+    CTX.paymentHistory = h.payments || [];
+    renderAdmin();
+  }catch(e){ renderAdmin(); }
+}
+function renderAdmin(){
+  if(!CTX.user){ return; }
+  const adminBtn=document.getElementById("adminNavBtn");
+  if(adminBtn) adminBtn.style.display=isAdmin()?"":"none";
+  const pending=CTX.pendingPayments || [];
+  document.getElementById("adminPendingInfo").textContent = pending.length ? pending.length+" заявок ожидают подтверждения" : "";
+  const el=document.getElementById("adminPendingList");
+  el.innerHTML="";
+  document.getElementById("adminEmpty").style.display = pending.length?"none":"";
+  pending.forEach(pm=>renderPayCard(el,pm));
+  const recent=CTX.paymentHistory || [];
+  const rl=document.getElementById("adminRecentList");
+  document.getElementById("adminRecentWrap").style.display = recent.length?"":"none";
+  rl.innerHTML="";
+  recent.forEach(pm=>{
+    const u=((pm.user)||{name:"(аккаунт удалён)",phone:""});
+    const row=document.createElement("div");
+    row.className="pay-card";
+    row.innerHTML='<div class="pc-body"><div class="pc-user"><span class="avatar">'+esc((u.name||"?")[0].toUpperCase())+'</span>'+esc(u.name)+'</div>'+
+      '<div class="pc-sub">'+esc(u.phone||"")+' · '+subLabel(pm.plan)+' · '+termLabel(pm.term)+' · '+fmtPrice(pm.amount)+' · '+relDate(pm.createdAt)+'</div></div>'+
+      '<span class="pc-badge '+(pm.status==="approved"?"bg-good":"")+'">'+((pm.status==="approved")?"Подтверждена":"Отклонена")+'</span>';
+    rl.appendChild(row);
+  });
+}
+function termLabel(t){ return {m:"1 мес",d6:"6 мес",y:"1 год"}[t]||t; }
+function renderPayCard(container, pm){
+  const u=pm.user||{name:"(аккаунт удалён)",phone:""};
+  const card=document.createElement("div");
+  card.className="pay-card";
+  card.innerHTML='<div class="pc-body">'+
+      '<div class="pc-user"><span class="avatar">'+esc((u.name||"?")[0].toUpperCase())+'</span>'+esc(u.name)+'</div>'+
+      '<div class="pc-sub">'+esc(u.phone||"")+' · подписка '+subLabel(pm.plan)+' · '+termLabel(pm.term)+' · '+fmtPrice(pm.amount)+' · '+relDate(pm.createdAt)+'</div>'+
+    '</div>'+
+    '<div class="pc-actions"><button class="btn btn-primary" data-act="approve" data-id="'+pm.id+'">Подтвердить</button>'+
+    '<button class="btn" data-act="reject" data-id="'+pm.id+'">Отклонить</button></div>';
+  container.appendChild(card);
+  card.querySelector('[data-act="approve"]').onclick=()=>adminApprove(pm.id);
+  card.querySelector('[data-act="reject"]').onclick=()=>adminReject(pm.id);
+}
+async function adminApprove(pmId){
+  if(!isAdmin()){ alert("Нет прав администратора."); return; }
+  try{
+    const d=await api("/api/admin/payments/"+pmId+"/approve", { method:"POST" });
+    await loadAdmin();
+    alert("Подписка подтверждена до "+new Date(d.until).toLocaleDateString("ru-RU")+".");
+  }catch(ex){ alert(ex.message); }
+}
+async function adminReject(pmId){
+  if(!isAdmin()){ alert("Нет прав администратора."); return; }
+  if(!confirm("Отклонить заявку?")) return;
+  try{ await api("/api/admin/payments/"+pmId+"/reject", { method:"POST" }); await loadAdmin(); }
+  catch(ex){ alert(ex.message); }
+}
+
+/* ================= MODALS ================= */
+function openModal(id){ document.getElementById(id).classList.add("on"); }
+function closeModal(id){ document.getElementById(id).classList.remove("on"); }
+document.querySelectorAll(".modal-close").forEach(b=>{ b.onclick=()=>closeModal(b.dataset.close); });
+document.querySelectorAll(".modal-wrap").forEach(w=>{ w.addEventListener("mousedown",e=>{ if(e.target===w) closeModal(w.id); }); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".modal-wrap.on").forEach(m=>closeModal(m.id)); });
+
+/* ================= LOAD ================= */
+async function loadCatalog(){ try{ const d=await api("/api/ads"); CTX.ads=d.ads||[]; renderCatalog(); }catch(e){ } }
+
+/* ================= BOOT ================= */
+(async function(){
+  if(token()){
+    try{
+      const d = await api("/api/me");
+      CTX.user = d.user; CTX.me = d.user.id;
+      authWrap.style.display="none";
+      appWrap.style.display="";
+      await Promise.all([ loadCatalog(), loadFavAds(), loadMyAds(), loadChats(), (isAdmin()?loadAdmin():Promise.resolve()) ]);
+      switchView("catalog");
+      return;
+    }catch(e){ localStorage.removeItem("zhp_token"); }
+  }
+  /* нет токена — просто показываем страницу */;
+})();
+</script>
+</body>
+</html>
