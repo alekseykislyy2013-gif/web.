@@ -1,4 +1,5 @@
-﻿// РҐСЂР°РЅРёР»РёС‰Рµ В«Р–РµР»РµР·РЅРѕРіРѕ РїРёРєСЃРµР»СЏВ».
+
+// РҐСЂР°РЅРёР»РёС‰Рµ В«Р–РµР»РµР·РЅРѕРіРѕ РїРёРєСЃРµР»СЏВ».
 // РџРѕ СѓРјРѕР»С‡Р°РЅРёСЋ РёСЃРїРѕР»СЊР·СѓРµС‚ SQLite (better-sqlite3). Р•СЃР»Рё РїР°РєРµС‚ РЅРµ СЃРѕР±СЂР°Р»СЃСЏ
 // РЅР° С…РѕСЃС‚РёРЅРіРµ, Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїРµСЂРµРєР»СЋС‡Р°РµС‚СЃСЏ РЅР° JSON-С„Р°Р№Р» (С‚РѕС‚ Р¶Рµ API).
 "use strict";
@@ -58,6 +59,7 @@ let sqliteModule = null;
 try { sqliteModule = require("better-sqlite3"); } catch (e) { sqliteModule = null; }
 
 function sqliteEngine(dbPath) {
+  try { fs.mkdirSync(path.dirname(dbPath), { recursive: true }); } catch (e) {}
   const db = new sqliteModule(dbPath);
   db.pragma("journal_mode = WAL");
   db.exec(`
